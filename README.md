@@ -61,3 +61,9 @@ This takes a few hours on two cores. The commands and random seeds of every run 
 - Square-pattern runs in `data/runs/` and `data/sq_*.pkl` were regenerated on 2026-12-07 with the seeds in
   `code/regen_jobs.txt`; the seeds of the first set of runs were not kept.
 - Parts of the code were written with an AI assistant (Claude); all results used in the manuscript were checked by the author.
+
+## Easy-plane anisotropy (square meron lattice of the magnet)
+
+`aniso.py onset` and `aniso.py scan` minimize the energy with an easy-plane term `beta/2 M_z^2` at zero field
+(`data/new/aniso_onset.pkl`, `data/new/aniso_scan.pkl`); `aniso_dyn.py` grows patterns from noise
+(`data/new/an_sq.pkl`, `data/new/an_st.pkl`); `fig_aniso.py` draws `figures/fig_aniso.pdf`.
