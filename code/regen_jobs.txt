@@ -1,0 +1,44 @@
+python boundary.py mag 0.03,0.05,0.08,0.12,0.2 > new/bnd_mag.log 2>&1
+python boundary.py sh 0.01,0.02,0.04,0.08,0.16 > new/bnd_sh.log 2>&1
+python bnd_uh.py mag 0.03,0.05,0.08,0.12,0.2 > new/bnduh.log 2>&1
+python corr.py > new/corr.log 2>&1
+python corr11.py turing 0.1 > new/corr11_t01.log 2>&1
+python corr11.py turing 0.2 > new/corr11_t02.log 2>&1
+python tbnd.py > new/tbnd.log 2>&1
+python prec.py 0.03 > new/prec003.log 2>&1
+python prec.py 0.06 > new/prec006.log 2>&1
+python sq_map.py > new/sqmap.log 2>&1
+python sq_sim.py 0.0 0.02 1 12 6000 > new/sq_a.log 2>&1
+python sq_sim.py 0.149 0.02 3 12 6000 > new/sq_b.log 2>&1
+INIT=stripe TAG=_str python sq_sim.py 0.149 0.02 4 12 6000 > new/sq_c.log 2>&1
+HT=0.02 TAG=_h02 python sq_sim.py 0.149 0.02 5 12 6000 > new/sq_d.log 2>&1
+HT=0.05 TAG=_h05 python sq_sim.py 0.149 0.02 6 12 6000 > new/sq_e.log 2>&1
+HT=0.10 TAG=_h10 python sq_sim.py 0.149 0.02 7 12 6000 > new/sq_f.log 2>&1
+python sq_sim2.py eps001 0.149 0.01 11 12000 > runs/eps001.log 2>&1
+python sq_sim2.py eps005 0.149 0.05 12 2400 > runs/eps005.log 2>&1
+python sq_sim2.py eps01 0.149 0.1 13 2000 > runs/eps01.log 2>&1
+python sq_sim2.py eps02 0.149 0.2 14 2000 > runs/eps02.log 2>&1
+python sq_sim2.py eps04 0.149 0.4 15 2000 > runs/eps04.log 2>&1
+python sq_sim2.py eps08 0.149 0.8 16 2000 > runs/eps08.log 2>&1
+python sq_sim2.py eps02sq 0.149 0.2 17 2000 1.0 0.0 0.0 square > runs/eps02sq.log 2>&1
+python sq_sim2.py eps04sq 0.149 0.4 18 2000 1.0 0.0 0.0 square > runs/eps04sq.log 2>&1
+python sq_sim2.py eps08sq 0.149 0.8 19 2000 1.0 0.0 0.0 square > runs/eps08sq.log 2>&1
+python sq_sim2.py S006 0.06 0.02 21 6000 > runs/S006.log 2>&1
+python sq_sim2.py S009 0.09 0.02 22 6000 > runs/S009.log 2>&1
+python sq_sim2.py S012 0.12 0.02 23 6000 > runs/S012.log 2>&1
+python sq_sim2.py S020 0.20 0.02 24 6000 > runs/S020.log 2>&1
+python sq_sim2.py S024 0.24 0.02 25 6000 > runs/S024.log 2>&1
+python sq_sim2.py S028 0.28 0.02 26 6000 > runs/S028.log 2>&1
+python sq_sim2.py f05 0.149 0.02 27 6000 0.5 > runs/f05.log 2>&1
+python sq_sim2.py f07 0.149 0.02 28 6000 0.7 > runs/f07.log 2>&1
+python sq_sim2.py f14 0.149 0.02 29 6000 1.4 > runs/f14.log 2>&1
+python sq_sim2.py f18 0.149 0.02 30 6000 1.8 > runs/f18.log 2>&1
+python sq_sim2.py h006 0.149 0.02 31 6000 1.0 0.06 > runs/h006.log 2>&1
+python sq_sim2.py h008 0.149 0.02 32 6000 1.0 0.08 > runs/h008.log 2>&1
+python sq_sim2.py h012 0.149 0.02 33 6000 1.0 0.12 > runs/h012.log 2>&1
+python sq_sim2.py h010e05 0.149 0.05 34 3000 1.0 0.10 > runs/h010e05.log 2>&1
+python sq_sim2.py h015e05 0.149 0.05 35 3000 1.0 0.15 > runs/h015e05.log 2>&1
+python sq_sim2.py n001 0.149 0.02 36 4000 1.0 0.0 0.01 square > runs/n001.log 2>&1
+python sq_sim2.py n003 0.149 0.02 37 4000 1.0 0.0 0.03 square > runs/n003.log 2>&1
+python sq_sim2.py n010 0.149 0.02 38 4000 1.0 0.0 0.1 square > runs/n010.log 2>&1
+python sq_sim2.py long 0.149 0.02 39 10000 > runs/long.log 2>&1
